@@ -40,6 +40,7 @@ python -m unittest -v test_inference
 Для собственного CSV нужны столбцы `year`, `km_driven`, `fuel`, `seller_type`, `transmission`, `owner`, `mileage`, `engine`, `max_power` и `seats`. В столбцах с единицами допустимы как исходные строки вида `1248 CC`, так и числа. Скрипт выводит по одному прогнозу на строку в том же порядке. Чтобы записать результат в новый CSV, добавьте `--output predictions.csv`.
 
 ## Как открыть прогноз в Streamlit
+**В облаке** - https://github.com/yurlsk/hw1_regression
 
 При первом запуске из корня репозитория создайте окружение для приложения и установите зависимости.
 
