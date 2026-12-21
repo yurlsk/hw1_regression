@@ -1,4 +1,4 @@
--r requirements.txt
+-r requirements-model.txt
 matplotlib==3.9.4
 seaborn==0.13.2
 ydata-profiling==4.17.0

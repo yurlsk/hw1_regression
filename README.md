@@ -32,7 +32,7 @@
 Команды выполняются из корня репозитория в виртуальном окружении Python 3.11. Сохранённая модель содержит очистку входных значений, заполнение пропусков, параметры масштабирования, кодировщик и веса Ridge.
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-model.txt
 python inference.py examples/cars.csv
 python -m unittest -v test_inference
 ```
@@ -40,13 +40,15 @@ python -m unittest -v test_inference
 Для собственного CSV нужны столбцы `year`, `km_driven`, `fuel`, `seller_type`, `transmission`, `owner`, `mileage`, `engine`, `max_power` и `seats`. В столбцах с единицами допустимы как исходные строки вида `1248 CC`, так и числа. Скрипт выводит по одному прогнозу на строку в том же порядке. Чтобы записать результат в новый CSV, добавьте `--output predictions.csv`.
 
 ## Как открыть прогноз в Streamlit
-**В облаке** - (https://hw1regression-epbpksyvmxe87z2skn8okv.streamlit.app/)
+[Открыть приложение в Streamlit Community Cloud](https://hw1regression-epbpksyvmxe87z2skn8okv.streamlit.app/)
+
+При развёртывании в Community Cloud укажите репозиторий `yurlsk/hw1_regression`, ветку `main`, файл `app.py` и Python 3.11 в **Advanced settings**. Cloud установит зависимости из корневого `requirements.txt`, включая scikit-learn для загрузки `model.pickle`.
 
 При первом запуске из корня репозитория создайте окружение для приложения и установите зависимости.
 
 ```bash
 python3.11 -m venv .venv-streamlit
-.venv-streamlit/bin/python -m pip install -r requirements-streamlit.txt
+.venv-streamlit/bin/python -m pip install -r requirements.txt
 ```
 
 Для запуска приложения выполните команду и откройте [страницу прогноза](http://127.0.0.1:8502). При открытии появятся прогнозы для пяти автомобилей из примера. Загрузите свой CSV, чтобы получить и скачать прогнозы для своих строк.
